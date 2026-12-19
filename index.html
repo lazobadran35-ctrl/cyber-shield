@@ -254,7 +254,17 @@ function go(id){
     }
 
     * { box-sizing: border-box; }
-
+<div style="margin-top:16px;max-width:460px;margin-inline:auto;">
+  <input id="urlInput" type="text" placeholder="لینکێک بنووسە بۆ پشکنین..." style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #1e3b4a;background:#0d1b24;color:#eaf4f8;">
+  <small id="urlResult" style="display:block;margin-top:6px;color:#93b0be;"></small>
+</div>
+<script>
+  urlInput.oninput = () => {
+    const v = urlInput.value.trim();
+    urlResult.textContent = !v ? '' : v.startsWith('http://') ? 'گوماناوی: http:// پارێزراو نییە.' : !v.startsWith('https://') ? 'ناڕوون: بە https:// دەست پێ ناکات.' : (v.length > 75 || v.includes('@')) ? 'ئاگادار بە: زۆر درێژە یان @ ی تێدایە.' : 'باشە: https:// بەکاردێت.';
+    urlResult.style.color = !v ? '#93b0be' : v.startsWith('http://') ? '#ff5c6c' : v.startsWith('https://') && v.length <= 75 && !v.includes('@') ? '#38d388' : '#f5b942';
+  };
+</script>
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
