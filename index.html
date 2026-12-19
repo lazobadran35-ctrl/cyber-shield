@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Shield</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070d16;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:35px 15px}
+h1{color:#00e5a0;font-size:34px}
+.card{
+ background:#142538;border:1px solid #00c994;
+ border-radius:18px;padding:25px;
+ margin:20px auto;width:90%;max-width:550px;
+}
+input{
+ width:100%;padding:15px;margin:12px 0;
+ border-radius:10px;border:0;font-size:16px;
+}
+button{
+ background:#00d99a;border:0;padding:14px 22px;
+ border-radius:10px;font-weight:bold;font-size:16px;
+}
+.result{color:#00e5a0;overflow-wrap:anywhere}
+  
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛡️ CYBER SHIELD</h1>
+<p>ETHICAL HACKING CENTER</p>
+<button onclick="changeLanguage()">Kurdish / English</button>
+<h2 id="welcome">Welcome, Cyber Warrior!</h2>
+</header>
+
+<div class="card">
+<h2 id="passwordTitle">🔐 Password Checker</h2>
+<input id="password" type="password"
+placeholder="Enter password">
+<button onclick="checkPassword()">Check Password</button>
+<p id="passwordResult" class="result"></p>
+</div>
+
+<div class="card">
+<h2>🌐 IP Lookup</h2>
+<input id="ip" value="8.8.8.8"
+placeholder="Enter IP Address">
+<button onclick="lookupIP()">Lookup IP</button>
+<p id="ipResult" class="result"></p>
+</div>
+
+<div class="card">
+<h2>🌍 Network Scanner</h2>
+<p>Educational demonstration only</p>
+<button onclick="scan()">Start Demo</button>
+<p id="scanResult" class="result"></p>
+</div>
+
+<script>
+let kurdish=false;
+
+function changeLanguage(){
+ kurdish=!kurdish;
+ document.getElementById("welcome").innerText=
+ kurdish?"بەخێربێیت، شەڕڤانی سایبەر!":
+ "Welcome, Cyber Warrior!";
+ document.getElementById("passwordTitle").innerText=
+ kurdish?"🔐 پشکنینی وشەی نهێنی":
+ "🔐 Password Checker";
+}
+
+function checkPassword(){
+ let p=document.getElementById("password").value;
+ let result="Weak Password";
+
+ if(p.length>=12 && /[A-Z]/.test(p) &&
+ /[a-z]/.test(p) && /[0-9]/.test(p) &&
+ /[^A-Za-z0-9]/.test(p)){
+ result="Strong Password";
+ }else if(p.length>=8){
+ result="Medium Password";
+ }
+ document.getElementById("passwordResult").innerText=
+ p?result:"Please enter a password";
+}
+
+async function lookupIP(){
+ let ip=document.getElementById("ip").value.trim();
+ let out=document.getElementById("ipResult");
+ out.innerText="Searching...";
+
+ try{
+ let response=await fetch("https://ipapi.co/"+
+ encodeURIComponent(ip)+"/json/");
+ let data=await response.json();
+
+ if(data.error) throw new Error("Invalid IP");
+
+ out.innerText=
+ "IP: "+data.ip+
+ "\nCountry: "+data.country_name+
+ "\nCity: "+data.city+
+ "\nRegion: "+data.region+
+ "\nISP: "+data.org;
+ }catch(e){
+ out.innerText="Lookup failed. Check IP or connection.";
+ }
+}
+
+function scan(){
+ document.getElementById("scanResult").innerText=
+ "Demo completed! No real network scan was performed.";
+}
+</script>
+
+</body>
+</html>
