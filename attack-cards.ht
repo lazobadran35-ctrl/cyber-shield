@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Shield — Common Attacks</title>
+  <style>
+    :root {
+      --bg: #071015;
+      --card: #0e1c24;
+      --card-2: #132530;
+      --border: #1e3b4a;
+      --text: #eaf4f8;
+      --muted: #93b0be;
+      --accent: #38d388;
+      --accent-dark: #259e64;
+      --high: #ff5c6c;
+      --med: #f5b942;
+      --low: #4ea8de;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0f2430 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 56px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      color: var(--accent);
+      font-size: 1.55rem;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .lang-btn {
+      background: var(--accent);
+      color: #06131a;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: rgba(56, 211, 136, 0.16);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .attack-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .attack-card h2 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge.high { background: rgba(255, 92, 108, 0.18); color: var(--high); }
+    .badge.med  { background: rgba(245, 185, 66, 0.18); color: var(--med); }
+    .badge.low  { background: rgba(78, 168, 222, 0.18); color: var(--low); }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+
+    .box {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>CYBER SHIELD</h1>
+        <p id="subtitle">نموونەی هێرشە بەربڵاوەکانی ئاسایشی سایبەر</p>
+      </div>
+      <button class="lang-btn" id="langBtn" type="button">English / کوردی</button>
+    </div>
+
+    <div class="controls">
+      <input class="search-input" id="searchInput" type="search" placeholder="گەڕان بەدوای هێرش..." />
+      <button class="filter-btn active" data-level="all" id="fAll">هەموو</button>
+      <button class="filter-btn" data-level="high" id="fHigh">بەرز</button>
+      <button class="filter-btn" data-level="med" id="fMed">مامناوەند</button>
+      <button class="filter-btn" data-level="low" id="fLow">سەرەتایی</button>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+    <div class="empty hidden" id="emptyBox">هیچ کارتێک نەدۆزرایەوە.</div>
+  </div>
+
+  <script>
+    const attacks = [
+      {
+        level: "high",
+        title: { ckb: "فیشینگ (Phishing)", en: "Phishing" },
+        desc: {
+          ckb: "ناردنی ئیمەیڵ، SMS یان لینکی ساختە کە لە دەزگا یان تۆڕە کۆمەڵایەتییەکان دەچن بۆ دزینی وشەی نهێنی.",
+          en: "Fake emails, SMS, or links mimicking trusted brands to steal credentials."
+        },
+        example: {
+          ckb: "نامەی «هەژمارەکەت دادەخرێت» لەگەڵ لینکێکی نایاسایی.",
+          en: "“Account suspended” alert with a lookalike login URL."
+        },
+        fix: {
+          ckb: "دۆمەین بپشکنە، 2FA چالاک بکە، و هەرگیز لە ڕێگەی لینکەوە مەچۆ ژوورەوە.",
+          en: "Verify the root domain, enable 2FA, and avoid logging in from links."
+        }
+      },
+      {
+        level: "high",
+        title: { ckb: "باجەڕێگری (Ransomware)", en: "Ransomware" },
+        desc: {
+          ckb: "نەرمەکاڵای زیانبەخش کە فایلەکانت قفڵ دەکات و داوای پارە دەکات بۆ کردنەوەیان.",
+          en: "Malware that encrypts your files and demands payment for decryption."
+        },
+        example: {
+          ckb: "کردنەوەی فایلی هاوپێچی وەک Invoice.pdf.exe لە ئیمەیڵی نەناسراو.",
+          en: "Opening an unexpected attachment like Invoice.pdf.exe."
+        },
+        fix: {
+          ckb: "باکەپی ئۆفلاین هەبێت، سیستەم نوێ بکەرەوە، و پاشگری فایلەکان بشارەوە مەهێڵە.",
+          en: "Keep offline backups, patch systems, and inspect real file extensions."
+        }
+      },
+      {
+        level: "med",
+        title: { ckb: "فریودانی QR Code (Quishing)", en: "QR Code Phishing (Quishing)" },
+        desc: {
+          ckb: "لکاندنی کۆدی QRی ساختە لەسەر پۆستەر، ڕێستۆرانت یان نامە بۆ بردنە پەڕەی دزین.",
+          en: "Replacing legitimate QR codes with malicious ones that lead to credential harvesters."
+        },
+        example: {
+          ckb: "سکانکردنی QR بۆ «بینینی مینیۆ یان پشکنینی پاکێج» کە داوای لۆگین دەکات.",
+          en: "Scanning a QR lure that asks for email or banking sign-in."
+        },
+        fix: {
+          ckb: "پێش کردنەوەی لینک سەیری ناونیشانەکەی بکە و داتا هەستیارەکان تێدا مەنووسە.",
+          en: "Preview the URL before opening and never enter sensitive logins there."
+        }
+      },
+      {
+        level: "med",
+        title: { ckb: "پشتگیریی ساختە (Tech Support Scam)", en: "Fake Tech Support" },
+        desc: {
+          ckb: "پەیوەندی یان پۆپ-ئەپی ساختە کە دەڵێت مۆبایل/کۆمپیوتەرەکەت هاک کراوە تا دەستڕاگەیشتن بدەیت.",
+          en: "Pop-ups or calls claiming your device is infected to trick you into granting access."
+        },
+        example: {
+          ckb: "نامە بە کارمەندی بانک یان سۆشیال میدیا کە داوای کۆدی OTP دەکات.",
+          en: "Caller posing as bank security asking for your SMS OTP or CVV."
+        },
+        fix: {
+          ckb: "پەیوەندییەکە دابخە و هیچ ئەپێکی کۆنترۆڵی دوور دامەبەزێنە.",
+          en: "Hang up, verify independently, and never install remote-access tools for strangers."
+        }
+      },
+      {
+        level: "low",
+        title: { ckb: "پشکنینی دزەپێکردنی وشەی نهێنی (Credential Stuffing)", en: "Credential Stuffing" },
+        desc: {
+          ckb: "بەکارهێنانی وشەی نهێنیی دزراو لە وێبسایتێکەوە بۆ کردنەوەی هەژمارەکانی تر.",
+          en: "Reusing leaked passwords from one breach to take over other accounts."
+        },
+        example: {
+          ckb: "بەکارهێنانی هەمان وشەی نهێنی بۆ ئیمەیڵ، ئینستاگرام و گیتهاب.",
+          en: "Using the same password across email, social apps, and code hosts."
+        },
+        fix: {
+          ckb: "بۆ هەر هەژمارێک وشەی نهێنیی جیاواز و Password Manager بەکاربهێنە.",
+          en: "Use unique passwords per service and a password manager."
+        }
+      },
+      {
+        level: "low",
+        title: { ckb: "وای-فای گشتیی نائەمن (Rogue Wi-Fi)", en: "Rogue Public Wi-Fi" },
+        desc: {
+          ckb: "بەستنەوە بە تۆڕی بێسیمی ساختە یان بێ پاراستن لە شوێنە گشتییەکان.",
+          en: "Connecting to spoofed or unencrypted hotspots in public venues."
+        },
+        example: {
+          ckb: "تۆڕێک بە ناوی Free_Airport_VIP کە هیچ پشکنینێکی نییە.",
+          en: "An open hotspot mimicking a venue's name to intercept traffic."
+        },
+        fix: {
+          ckb: "لە وای-فای گشتیدا کارە هەستیارەکان مەکە یان VPNی باوەڕپێکراو بەکاربهێنە.",
+          en: "Avoid sensitive transactions on open Wi-Fi or use a trusted VPN."
+        }
+      }
+    ];
+
+    const copy = {
+      ckb: {
+        dir: "rtl",
+        lang: "ckb",
+        toggle: "English / کوردی",
+        subtitle: "نموونەی هێرشە بەربڵاوەکانی ئاسایشی سایبەر",
+        search: "گەڕان بەدوای هێرش...",
+        all: "هەموو",
+        high: "بەرز",
+        med: "مامناوەند",
+        low: "سەرەتایی",
+        exLabel: "نموونە",
+        fixLabel: "چۆن خۆت بپارێزیت",
+        empty: "هیچ کارتێک نەدۆزرایەوە."
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        toggle: "کوردی / English",
+        subtitle: "Common Cyber Attack Cards",
+        search: "Search attacks...",
+        all: "All",
+        high: "High",
+        med: "Medium",
+        low: "Basic",
+        exLabel: "Example",
+        fixLabel: "How to Defend",
+        empty: "No matching attack cards found."
+      }
+    };
+
+    let lang = "ckb";
+    let level = "all";
+
+    const grid = document.getElementById("cardsGrid");
+    const emptyBox = document.getElementById("emptyBox");
+    const searchInput = document.getElementById("searchInput");
+    const langBtn = document.getElementById("langBtn");
+
+    function render() {
+      const t = copy[lang];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      langBtn.textContent = t.toggle;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      searchInput.placeholder = t.search;
+      document.getElementById("fAll").textContent = t.all;
+      document.getElementById("fHigh").textContent = t.high;
+      document.getElementById("fMed").textContent = t.med;
+      document.getElementById("fLow").textContent = t.low;
+      emptyBox.textContent = t.empty;
+
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = attacks.filter(item => {
+        const matchLevel = level === "all" || item.level === level;
+        const hay = `${item.title[lang]} ${item.desc[lang]} ${item.example[lang]}`.toLowerCase();
+        return matchLevel && hay.includes(q);
+      });
+
+      grid.innerHTML = "";
+      emptyBox.classList.toggle("hidden", filtered.length > 0);
+
+      filtered.forEach(item => {
+        const badgeText = item.level === "high" ? t.high : item.level === "med" ? t.med : t.low;
+        const card = document.createElement("article");
+        card.className = "attack-card";
+        card.innerHTML = `
+          <div class="card-top">
+            <h2>${item.title[lang]}</h2>
+            <span class="badge ${item.level}">${badgeText}</span>
+          </div>
+          <p class="desc">${item.desc[lang]}</p>
+          <div class="box">
+            <strong>${t.exLabel}</strong>
+            <span>${item.example[lang]}</span>
+          </div>
+          <div class="box">
+            <strong>${t.fixLabel}</strong>
+            <span>${item.fix[lang]}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    langBtn.addEventListener("click", () => {
+      lang = lang === "ckb" ? "en" : "ckb";
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        level = btn.dataset.level;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
