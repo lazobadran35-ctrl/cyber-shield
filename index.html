@@ -796,6 +796,68 @@ function go(id){
     }
   });
 </script>
+ <script>
+(() => {
+  const input = document.getElementById('urlInput');
+  const out = document.getElementById('urlResult');
+  const bar = document.getElementById('urlRiskBar');
+  const flagsBox = document.getElementById('urlFlags');
+  if (!input || !out) return;
+
+  const brands = [
+    'google','facebook','instagram','tiktok','telegram','whatsapp','apple','microsoft','paypal','binance',
+    'fastpay','zaincash','asiapay','asiacell','korek','zain','fib','firstiraqibank','qicard','nasswallet',
+    'tbi','cbi','gov','edu','icloud','snapchat','discord','twitter','x'
+  ];
+  const badTlds = ['.tk','.ml','.ga','.cf','.gq','.zip','.mov','.top','.xyz'];
+  const shorteners = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','is.gd','rb.gy','cutt.ly'];
+  const norm = s => s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t');
+
+  input.addEventListener('input', () => {
+    const raw = input.value.trim();
+    if (flagsBox) flagsBox.innerHTML = '';
+    if (!raw) { out.textContent = ''; if (bar) bar.style.width = '0%'; return; }
+
+    let score = 0, flags = [], u = null;
+    try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); } catch {}
+
+    if (!/^https:\/\//i.test(raw)) { score += 30; flags.push('بێ HTTPS'); }
+    if (raw.includes('@')) { score += 30; flags.push('هەبوونی @'); }
+    if (raw.length > 75) { score += 15; flags.push('درێژیی زیادە'); }
+
+    if (u) {
+      const host = u.hostname.toLowerCase();
+      if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(':')) { score += 35; flags.push('IP'); }
+      if (host.includes('xn--')) { score += 35; flags.push('Punycode'); }
+      if (badTlds.some(t => host.endsWith(t))) { score += 25; flags.push('TLD گوماناوی'); }
+      if (shorteners.includes(host)) { score += 20; flags.push('کورتکراوە'); }
+
+      const core = norm(host.replace(/[^a-z0-9]/g,''));
+      const fakeBrand = brands.find(b => core.includes(b) && !host.endsWith(b+'.com') && !host.endsWith(b+'.iq') && !host.endsWith('.'+b+'.gov.iq') && !host.endsWith('.'+b+'.edu.iq'));
+      if (fakeBrand) { score += 35; flags.push('لاسایی ' + fakeBrand); }
+    } else {
+      score += 40; flags.push('لینکی ناڕێک');
+    }
+
+    score = Math.min(100, score);
+    if (bar) {
+      bar.style.width = score + '%';
+      bar.style.background = score >= 60 ? '#ff5c6c' : score >= 25 ? '#f5b942' : '#38d388';
+    }
+    out.style.color = score >= 60 ? '#ff5c6c' : score >= 25 ? '#f5b942' : '#38d388';
+    out.textContent = (score >= 60 ? 'مەترسی بەرز' : score >= 25 ? 'مامناوەند' : 'ئاستی نزم') + ` (${score}/100)`;
+
+    if (flagsBox) {
+      flags.forEach(f => {
+        const s = document.createElement('span');
+        s.textContent = f;
+        s.style.cssText = 'font-size:12px;padding:3px 8px;border-radius:999px;background:#0d1b24;border:1px solid #1e3b4a;color:#eaf4f8;';
+        flagsBox.appendChild(s);
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>
 </body>
