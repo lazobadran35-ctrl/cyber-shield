@@ -8,7 +8,8 @@
 <title>Cyber Shield</title>
 <style>
 *{box-sizing:border-box}
-body{
+body{ 
+ 
  margin:0;background:#070d16;color:white;
  font-family:Arial,sans-serif;text-align:center;
 }
@@ -771,7 +772,30 @@ function go(id){
 
     applyLang();
   </script> 
-
+<script>
+  const uIn = document.getElementById('urlInput');
+  const uOut = document.getElementById('urlResult');
+  const isIp = s => /^(\d{1,3}\.){3}\d{1,3}$/.test(s) || s.includes(':');
+  uIn?.addEventListener('input', () => {
+    const raw = uIn.value.trim();
+    if (!raw) { uOut.textContent = ''; return; }
+    let host = '';
+    try { host = new URL(raw.includes('://') ? raw : 'https://' + raw).hostname; } catch {}
+    if (raw.startsWith('http://')) {
+      uOut.textContent = 'گوماناوی: http:// پارێزراو نییە.';
+      uOut.style.color = '#ff5c6c';
+    } else if (isIp(host)) {
+      uOut.textContent = 'ئاگادار بە: لینکەکە IP بەکاردەهێنێت نەک ناوی دۆمەین.';
+      uOut.style.color = '#f5b942';
+    } else if (raw.includes('@') || raw.length > 75) {
+      uOut.textContent = 'گوماناوی: @ یان درێژیی زیادەی تێدایە.';
+      uOut.style.color = '#ff5c6c';
+    } else {
+      uOut.textContent = 'باشە: دۆمەینی ئاسایی و سەرەتای گونجاو.';
+      uOut.style.color = '#38d388';
+    }
+  });
+</script>
 </body>
 </html>
 </body>
