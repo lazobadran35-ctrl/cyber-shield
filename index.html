@@ -858,8 +858,67 @@ function go(id){
   });
 })();
 </script>
-</body>
-</html>
-</body>
-</html>
-<script>...</script> پێش </body>
+ <script>
+(() => {
+  const heading = [...document.querySelectorAll('h1,h2,h3,h4,div,p')].find(el => el.textContent.includes('پشکنینی بنەڕەتی وێبسایت'));
+  const card = heading?.closest('section,article,div') || document.body;
+  const input = card.querySelector('input');
+  const btn = [...card.querySelectorAll('button')].find(b => b.textContent.includes('پشکنین'));
+  if (!input || !btn) return;
+
+  let out = card.querySelector('#csDeepResult');
+  if (!out) {
+    out = document.createElement('div');
+    out.id = 'csDeepResult';
+    out.style.cssText = 'margin-top:10px;font-size:13px;line-height:1.6;text-align:right;';
+    btn.insertAdjacentElement('afterend', out);
+  }
+
+  const brands = ['fastpay','zaincash','asiacell','asiapay','korek','fib','qicard','nasswallet','tbi','cbi','google','facebook','instagram','tiktok','telegram','whatsapp','apple','microsoft'];
+  const badTlds = ['.tk','.ml','.ga','.cf','.gq','.zip','.mov','.top','.xyz'];
+  const norm = s => s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t');
+
+  const freshBtn = btn.cloneNode(true);
+  btn.replaceWith(freshBtn);
+
+  freshBtn.addEventListener('click', () => {
+    const raw = input.value.trim();
+    if (!raw) { out.textContent = 'لینکێک یان دۆمەینێک بنووسە.'; out.style.color = '#93b0be'; return; }
+
+    let score = 0, reasons = [], host = '';
+    const hasHttps = /^https:\/\//i.test(raw);
+    if (!hasHttps) { score += 25; reasons.push('بێ HTTPS'); }
+    if (raw.includes('@')) { score += 30; reasons.push('هەبوونی @'); }
+    if (raw.startsWith('?') || raw.startsWith('#')) { score += 35; reasons.push('تەنها پارەمیتەرە (دۆمەین نییە)'); }
+
+    try {
+      const u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+      host = u.hostname.toLowerCase();
+    } catch {
+      score += 35; reasons.push('لینکی ناڕێک');
+    }
+
+    if (host) {
+      const isIp = /^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(':');
+      if (isIp) { score += 40; reasons.push('بەکارهێنانی IP'); }
+      if (host.includes('xn--')) { score += 35; reasons.push('Punycode'); }
+      if (badTlds.some(t => host.endsWith(t))) { score += 25; reasons.push('TLD گوماناوی'); }
+
+      const core = norm(host.replace(/[^a-z0-9]/g,''));
+      const fake = brands.find(b =>
+        core.includes(b) &&
+        !host.endsWith(b + '.com') &&
+        !host.endsWith(b + '.iq') &&
+        !host.endsWith('.' + b + '.gov.iq') &&
+        !host.endsWith('.' + b + '.edu.iq')
+      );
+      if (fake) { score += 40; reasons.push('لاسایی ' + fake); }
+    }
+
+    score = Math.min(100, score);
+    const level = score >= 60 ? 'مەترسی بەرز' : score >= 25 ? 'مامناوەند' : 'ئاستی نزم';
+    out.style.color = score >= 60 ? '#ff5c6c' : score >= 25 ? '#f5b942' : '#38d388';
+    out.textContent = `${level} (${score}/100) | دۆمەین: ${host || 'نادیار'}` + (reasons.length ? ` | نیشانەکان: ${reasons.join('، ')}` : ' | نیشانەی مەترسی دیاری نەکرا');
+  });
+})();
+</script>
