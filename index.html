@@ -858,8 +858,31 @@ function go(id){
   });
 })();
 </script>
+ <button type="button" id="genNumPwdBtn" style="margin-top:8px;margin-right:6px;background:#0d1b24;color:#38d388;border:1px solid #38d388;border-radius:8px;padding:6px 12px;cursor:pointer;">پاسۆردی ژمارەیی (١٢)</button>
+<button type="button" id="pwdToNumBtn" style="margin-top:8px;background:#132530;color:#eaf4f8;border:1px solid #1e3b4a;border-radius:8px;padding:6px 12px;cursor:pointer;">بیکە بە ژمارە</button>
+
+<script>
+(() => {
+  const getInput = () => document.querySelector('input[type="password"], input[placeholder*="وشەی نهێنی"], #passwordInput');
+  const map = { a:'4', e:'3', i:'1', l:'1', o:'0', s:'5', t:'7', b:'8', g:'9' };
+
+  document.getElementById('genNumPwdBtn')?.addEventListener('click', () => {
+    const input = getInput();
+    if (!input) return;
+    const nums = Array.from({ length: 12 }, () => Math.floor(Math.random() * 10)).join('');
+    input.value = nums;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
+  document.getElementById('pwdToNumBtn')?.addEventListener('click', () => {
+    const input = getInput();
+    if (!input || !input.value) return;
+    const converted = input.value.toLowerCase().replace(/[a-z]/g, ch => map[ch] ?? Math.floor(Math.random() * 10));
+    input.value = converted.replace(/\D/g, '').slice(0, 12) || converted;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+</script>
 </body>
 </html>
-</body>
-</html>
+
 <script>...</script> پێش </body>
