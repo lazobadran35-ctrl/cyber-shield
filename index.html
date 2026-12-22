@@ -1,924 +1,1265 @@
-
-
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+
+<html lang="ckb" dir="rtl">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#07111f">
+
+<meta name="description" content="Cyber Shield - Learn, Protect, Secure">
+
 <title>Cyber Shield</title>
+
 <style>
+
+:root{
+
+--bg:#07111f;
+
+--panel:#0d1b2b;
+
+--panel2:#12263a;
+
+--line:#1e3b52;
+
+--text:#eaf4fb;
+
+--muted:#91a9bb;
+
+--green:#39e6a0;
+
+--cyan:#43c7f5;
+
+--red:#ff657a;
+
+--yellow:#ffc45c;
+
+}
+
 *{box-sizing:border-box}
-body{ 
- 
- margin:0;background:#070d16;color:white;
- font-family:Arial,sans-serif;text-align:center;
+
+html{scroll-behavior:smooth}
+
+body{
+
+margin:0;
+
+background:radial-gradient(ellipse at 50% -15%,#123652 0%,var(--bg) 55%);
+
+color:var(--text);
+
+font-family:system-ui,Arial,sans-serif;
+
+min-height:100vh
+
 }
-header{padding:35px 15px}
-h1{color:#55e6a5;font-size:34px}
-.sub{color:#aaa;font-size:17px}
-button{
- background:#55dba0;color:#07131b;border:0;
- padding:13px 22px;border-radius:10px;
- font-size:16px;font-weight:bold;cursor:pointer;
- margin:8px;
+
+button,input{font:inherit}
+
+button{cursor:pointer}
+
+.wrap{max-width:1120px;margin:auto;padding:22px 16px 60px}
+
+header{
+
+display:flex;align-items:center;
+
+justify-content:space-between;
+
+gap:16px;padding:14px 0 28px;
+
+flex-wrap:wrap
+
 }
+
+.brand{display:flex;align-items:center;gap:13px}
+
+.logo{
+
+width:52px;height:52px;
+
+border:1px solid #39e6a077;
+
+border-radius:16px;
+
+display:grid;place-items:center;
+
+background:linear-gradient(145deg,#143c4b,#0b1c2c);
+
+font-size:27px
+
+}
+
+h1{font-size:clamp(23px,4vw,34px);margin:0;color:var(--green)}
+
+.tag{margin:4px 0;color:var(--muted);font-size:13px}
+
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+
+.btn{
+
+border:1px solid var(--line);
+
+background:var(--panel2);
+
+color:var(--text);
+
+padding:10px 15px;
+
+border-radius:11px;font-weight:700
+
+}
+
+.btn.primary{background:var(--green);color:#04140f}
+
+.btn:hover{filter:brightness(1.12)}
+
+.hero{
+
+padding:30px 24px;
+
+border:1px solid #39e6a044;
+
+border-radius:22px;
+
+background:linear-gradient(120deg,#102b3b,#0c1a2a);
+
+text-align:center
+
+}
+
+.hero h2{font-size:clamp(24px,5vw,39px);margin:0 0 10px}
+
+.hero p{color:var(--muted);line-height:1.8}
+
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+
+.pill{
+
+border:1px solid var(--line);
+
+background:#071725;color:#b8d1df;
+
+border-radius:99px;padding:6px 11px;font-size:12px
+
+}
+
+nav{
+
+display:flex;gap:8px;overflow-x:auto;
+
+padding:18px 0 8px
+
+}
+
+nav a{
+
+white-space:nowrap;text-decoration:none;
+
+color:var(--text);background:#102338;
+
+border:1px solid var(--line);
+
+padding:10px 13px;border-radius:10px
+
+}
+
+.section-title{display:flex;align-items:center;gap:10px;margin:30px 0 14px}
+
+.section-title h2{margin:0;font-size:21px}
+
+.section-title span{color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+
 .card{
- background:#142538;border:1px solid #35c99b;
- border-radius:20px;padding:25px;
- margin:22px auto;width:90%;max-width:550px;
+
+background:linear-gradient(155deg,#102238,#0b1928);
+
+border:1px solid var(--line);
+
+border-radius:17px;padding:20px;min-width:0
+
 }
-h2{font-size:24px}
-input{
- div class="pwd-meter-wrap">...</div
- width:100%;padding:15px;margin:12px 0;
- border-radius:10px;border:0;font-size:16px;
+
+.card h3{margin:0 0 8px;font-size:18px}
+
+.desc{color:var(--muted);font-size:13px;line-height:1.7}
+
+.field{
+
+width:100%;background:#061321;
+
+border:1px solid #29465d;color:var(--text);
+
+border-radius:10px;padding:13px;margin:7px 0;
+
+outline:none
+
 }
-.result{color:#55e6a5;font-weight:bold;overflow-wrap:anywhere}
-nav{display:flex;justify-content:center;flex-wrap:wrap}
-nav button{background:#1c3448;color:white}
-footer{padding:30px;color:#888}
-#lang{font-size:18px}
+
+.field:focus{border-color:var(--cyan)}
+
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+
+.row .field{flex:1;min-width:130px}
+
+.result{
+
+margin:12px 0 0;padding:11px 12px;
+
+border-radius:10px;background:#071725;
+
+border:1px solid var(--line);
+
+color:#b8d1df;overflow-wrap:anywhere;
+
+line-height:1.7;min-height:42px
+
+}
+
+.good{color:var(--green)!important}
+
+.warn{color:var(--yellow)!important}
+
+.bad{color:var(--red)!important}
+
+.meter{height:8px;background:#061321;border-radius:9px;overflow:hidden;margin-top:12px}
+
+.meter>i{display:block;height:100%;width:0;background:var(--green)}
+
+.list{display:grid;gap:8px}
+
+.cmd{
+
+display:flex;align-items:center;
+
+justify-content:space-between;gap:10px;
+
+background:#071725;border:1px solid var(--line);
+
+padding:9px 11px;border-radius:9px
+
+}
+
+.cmd code{color:var(--green);direction:ltr}
+
+.small{font-size:12px;color:var(--muted)}
+
+.quiz-option{
+
+display:block;width:100%;text-align:start;
+
+background:#0a1a2a;color:var(--text);
+
+border:1px solid var(--line);
+
+border-radius:10px;padding:12px;margin:8px 0
+
+}
+
+.quiz-option.correct{border-color:var(--green);background:#12352e}
+
+.quiz-option.wrong{border-color:var(--red);background:#3b202b}
+
+footer{text-align:center;color:var(--muted);font-size:13px;padding:34px 8px}
+
+@media(max-width:700px){
+
+.grid{grid-template-columns:1fr}
+
+.wrap{padding:14px 12px 45px}
+
+.hero{padding:24px 16px}
+
+.card{padding:17px}
+
+}
+
 </style>
+
 </head>
+
 <body>
 
+<div class="wrap">
+
 <header>
-<h1>🛡️ CYBER SHIELD</h1>
-<p class="sub">ETHICAL HACKING CENTER</p>
-<button id="lang" onclick="changeLang()">English / کوردی</button>
-<h2 id="welcome">بەخێربێیت بۆ Cyber Shield!</h2>
+
+<div class="brand">
+
+<div class="logo">🛡️</div>
+
+<div>
+
+<h1>CYBER SHIELD</h1>
+
+<p class="tag">LEARN • PROTECT • SECURE</p>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="btn" id="langBtn">English</button>
+
+<button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-i18n="top">سەرەوە ↑</button>
+
+</div>
+
 </header>
 
-<nav>
-<button onclick="go('password')">🔐 Password</button>
-<button onclick="go('generator')">🎲 Generator</button>
-<button onclick="go('ip')">🌐 IP Lookup</button>
-<button onclick="go('website')">🛡️ Website Check</button>
-<button onclick="go('linux')">💻 Linux</button>
-</nav>
+<section class="hero">
 
-<section class="card" id="password">
-<h2 id="pTitle">🔐 پشکنینی وشەی نهێنی</h2>
-<input id="pass" type="password" placeholder="وشەی نهێنی بنووسە">
-<button onclick="checkPass()" id="pButton">پشکنین</button>
-<p class="result" id="pResult"></p>
+<h2 data-i18n="welcome">بەخێربێیت بۆ Cyber Shield</h2>
+
+<p data-i18n="intro">پلاتفۆرمێکی فێرکاری بۆ فێربوونی بنەماکانی ئەمنیەتی سایبەری.</p>
+
+<div class="pills">
+
+<span class="pill">🔐 Password Security</span>
+
+<span class="pill">🌐 Network Basics</span>
+
+<span class="pill">🎣 Phishing Awareness</span>
+
+<span class="pill">💻 Linux Learning</span>
+
+</div>
+
 </section>
 
-<section class="card" id="generator">
-<h2 id="gTitle">🎲 دروستکردنی وشەی نهێنی</h2>
-<input id="length" type="number" min="8" max="64" value="16">
-<button onclick="generate()" id="gButton">دروستکردن</button>
-<p class="result" id="generated"></p>
-<button onclick="copyPass()" id="copyButton">Copy</button>
+<nav>
+
+<a href="#password" data-i18n="navPassword">وشەی نهێنی</a>
+
+<a href="#ip">IP Lookup</a>
+
+<a href="#website" data-i18n="navWebsite">پشکنینی وێبسایت</a>
+
+<a href="#link" data-i18n="navLink">پشکنینی لینک</a>
+
+<a href="#linux">Linux</a>
+
+<a href="#quiz">Phishing Quiz</a>
+
+</nav>
+
+<div class="section-title">
+
+<h2 data-i18n="tools">ئامرازەکانی پاراستن</h2>
+
+<span data-i18n="basic">پشکنینی بنەڕەتی و فێرکاری</span>
+
+</div>
+
+<div class="grid">
+
+<section class="card" id="password">
+
+<h3 data-i18n="passTitle">🔐 پشکنینی وشەی نهێنی</h3>
+
+<p class="desc" data-i18n="passDesc">وشەی نهێنیت لێرە بنووسە. لەسەر ئامێرەکەت هەڵدەسەنگێندرێت.</p>
+
+<input class="field" id="passInput" type="password" autocomplete="off" placeholder="Password">
+
+<div class="row">
+
+<button class="btn primary" id="checkPass" data-i18n="check">پشکنین</button>
+
+<button class="btn" id="togglePass" data-i18n="show">پیشاندان</button>
+
+<button class="btn" id="numericPass">پاسۆردی ژمارەیی (١٢)</button>
+
+<button class="btn" id="toNumeric">بیکە بە ژمارە</button>
+
+</div>
+
+<div class="meter"><i id="passMeter"></i></div>
+
+<div class="result" id="passResult"></div>
+
+</section>
+
+<section class="card">
+
+<h3 data-i18n="genTitle">🎲 دروستکردنی وشەی نهێنی</h3>
+
+<p class="desc" data-i18n="genDesc">درێژیی وشەی نهێنی دیاری بکە (٨ تا ٦٤ پیت).</p>
+
+<div class="row">
+
+<input class="field" id="passLength" type="number" min="8" max="64" value="18">
+
+<button class="btn primary" id="generate" data-i18n="generate">دروستکردن</button>
+
+</div>
+
+<div class="result" id="generated" dir="ltr"></div>
+
+<button class="btn" id="copyPass" data-i18n="copy">کۆپی</button>
+
 </section>
 
 <section class="card" id="ip">
-<h2 id="ipTitle">🌐 زانیاری IP</h2>
-<p id="ipInfo">IP ـی ئاشکرای تۆ بپشکنە.</p>
-<button onclick="lookupIP()" id="ipButton">پشکنینی IP</button>
-<p class="result" id="ipResult"></p>
+
+<h3>🌐 IP Lookup</h3>
+
+<p class="desc" data-i18n="ipDesc">IP ـی ئاشکرای تۆ و هەندێک زانیاریی گشتی پیشان دەدات.</p>
+
+<button class="btn primary" id="lookupIP" data-i18n="lookup">پشکنینی IP</button>
+
+<div class="result" id="ipResult"></div>
+
 </section>
 
 <section class="card" id="website">
-<h2 id="wTitle">🛡️ پشکنینی بنەڕەتی وێبسایت</h2>
-<input id="url" placeholder="https://example.com">
-<button onclick="checkWebsite()" id="wButton">پشکنین</button>
-<p class="result" id="wResult"></p>
+
+<h3 data-i18n="webTitle">🛡️ پشکنینی بنەڕەتی وێبسایت</h3>
+
+<p class="desc" data-i18n="webDesc">HTTPS و ناوی دۆمەین دەناسێتەوە؛ ئەمە security auditی تەواو نییە.</p>
+
+<input class="field" id="siteInput" placeholder="https://example.com" dir="ltr">
+
+<button class="btn primary" id="checkSite" data-i18n="check">پشکنین</button>
+
+<div class="result" id="siteResult"></div>
+
+</section>
+
+<section class="card" id="link">
+
+<h3 data-i18n="linkTitle">🔎 پشکنینی لینکی گومانلێکراو</h3>
+
+<p class="desc" data-i18n="linkDesc">لینکەکە بە شێوەی ناوخۆیی هەڵدەسەنگێنێت.</p>
+
+<input class="field" id="linkInput" placeholder="https://example.com" dir="ltr">
+
+<button class="btn primary" id="checkLink" data-i18n="analyze">شیکردنەوە</button>
+
+<div class="result" id="linkResult"></div>
+
 </section>
 
 <section class="card" id="linux">
-<h2 id="lTitle">💻 فەرمانەکانی Linux</h2>
-<div id="commands">
-<p>📁 pwd — پیشاندانی شوێنی ئێستا</p>
-<p>📂 ls — پیشاندانی فایلەکان</p>
-<p>📁 mkdir — دروستکردنی فولدەر</p>
-<p>📄 touch — دروستکردنی فایل</p>
-<p>📖 cat — خوێندنەوەی فایل</p>
-<p>🗑️ rm — سڕینەوەی فایل</p>
-<p>📂 cd — چوونە ناو فولدەر</p>
-<p>🔄 clear — پاککردنەوەی تێرمیناڵ</p>
+
+<h3>💻 Linux Commands</h3>
+
+<p class="desc" data-i18n="linuxDesc">فەرمانە سەرەتاییەکانی Linux بۆ فێربوون.</p>
+
+<div class="list" id="commands"></div>
+
+</section>
+
 </div>
+
+<div class="section-title" id="quiz">
+
+<h2>🎣 Phishing Awareness Quiz</h2>
+
+<span data-i18n="quizSub">تاقیکردنەوەی هۆشیاری</span>
+
+</div>
+
+<section class="card">
+
+<div class="row" style="justify-content:space-between">
+
+<b id="qCounter">1 / 5</b>
+
+<b id="qScore">0</b>
+
+</div>
+
+<div class="meter"><i id="qMeter"></i></div>
+
+<p id="qScenario" class="result"></p>
+
+<h3 id="qQuestion"></h3>
+
+<div id="qOptions"></div>
+
+<p id="qFeedback" class="result"></p>
+
+<div class="row">
+
+<button class="btn primary" id="qNext" disabled data-i18n="next">پرسیاری دواتر</button>
+
+<button class="btn" id="qRestart" data-i18n="restart">دووبارە دەستپێکردنەوە</button>
+
+</div>
+
 </section>
 
 <footer>
-<p>🛡️ CYBER SHIELD</p>
-<p>Learn • Protect • Secure</p>
-<p>Created for Ethical Hacking Education</p>
+
+🛡️ <b>CYBER SHIELD</b><br>
+
+Learn • Protect • Secure<br>
+
+<span data-i18n="footer">پڕۆژەی فێرکاری ئەمنیەتی سایبەری.</span>
+
 </footer>
 
-<script>
-let english=false;
-
-function changeLang(){
- english=!english;
- document.documentElement.lang=english?"en":"ku";
- document.documentElement.dir=english?"ltr":"rtl";
-
- const texts=english?{
- welcome:"Welcome to Cyber Shield!",
- pTitle:"🔐 Password Checker",
- pButton:"Check Password",
- gTitle:"🎲 Password Generator",
- gButton:"Generate Password",
- ipTitle:"🌐 IP Lookup",
- ipInfo:"Check your public IP address.",
- ipButton:"Check IP",
- wTitle:"🛡️ Basic Website Checker",
- wButton:"Check Website",
- lTitle:"💻 Linux Commands",
- copyButton:"Copy"
- }:{
- welcome:"بەخێربێیت بۆ Cyber Shield!",
- pTitle:"🔐 پشکنینی وشەی نهێنی",
- pButton:"پشکنین",
- gTitle:"🎲 دروستکردنی وشەی نهێنی",
- gButton:"دروستکردن",
- ipTitle:"🌐 زانیاری IP",
- ipInfo:"IP ـی ئاشکرای تۆ بپشکنە.",
- ipButton:"پشکنینی IP",
- wTitle:"🛡️ پشکنینی بنەڕەتی وێبسایت",
- wButton:"پشکنین",
- lTitle:"💻 فەرمانەکانی Linux",
- copyButton:"Copy"
- };
-
- for(const [id,value] of Object.entries({
- welcome:"welcome",pTitle:"pTitle",
- pButton:"pButton",gTitle:"gTitle",
- gButton:"gButton",ipTitle:"ipTitle",
- ipButton:"ipButton",wTitle:"wTitle",
- wButton:"wButton",lTitle:"lTitle",
- copyButton:"copyButton"
- })){
- document.getElementById(id).textContent=texts[value];
- }
- document.getElementById("ipInfo").textContent=texts.ipInfo;
-}
-
-function checkPass(){
- let p=document.getElementById("pass").value;
- let score=0;
- if(p.length>=8)score++;
- if(p.length>=12)score++;
- if(/[A-Z]/.test(p))score++;
- if(/[a-z]/.test(p))score++;
- if(/[0-9]/.test(p))score++;
- if(/[^A-Za-z0-9]/.test(p))score++;
-
- let ku=["زۆر لاواز ❌","لاواز ❌","مامناوەند ⚠️","باش 👍","بەهێز 💪","زۆر بەهێز 🔐","نایاب 🛡️"];
- let en=["Very Weak ❌","Weak ❌","Medium ⚠️","Good 👍","Strong 💪","Very Strong 🔐","Excellent 🛡️"];
-
- document.getElementById("pResult").textContent=
- p.length===0?(english?"Enter a password":"وشەی نهێنی بنووسە"):
- english?en[score]:ku[score];
-}
-
-function generate(){
- let n=Number(document.getElementById("length").value);
- if(!Number.isInteger(n)||n<8||n>64){
- document.getElementById("generated").textContent=
- english?"Choose 8 to 64 characters":"ژمارەیەک لە 8 تا 64 هەڵبژێرە";
- return;
- }
- let chars="abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*?";
- let arr=new Uint32Array(n);
- crypto.getRandomValues(arr);
- let result=Array.from(arr,x=>chars[x%chars.length]).join("");
- document.getElementById("generated").textContent=result;
-}
-
-function copyPass(){
- let p=document.getElementById("generated").textContent;
- if(!p)return;
- navigator.clipboard.writeText(p).then(()=>{
- alert(english?"Copied!":"کۆپی کرا!");
- }).catch(()=>alert(english?"Copy unavailable":"کۆپی نەکرا"));
-}
-
-async function lookupIP(){
- let out=document.getElementById("ipResult");
- out.textContent=english?"Loading...":"چاوەڕێ بکە...";
- try{
- let r=await fetch("https://ipapi.co/json/");
- if(!r.ok)throw Error();
- let d=await r.json();
- out.textContent=
- "IP: "+d.ip+" | City: "+d.city+
- " | Country: "+d.country_name+
- " | ISP: "+d.org;
- }catch(e){
- out.textContent=english?"Unable to get IP information.":"نەتوانرا زانیاری IP وەربگیرێت.";
- }
-}
-
-function checkWebsite(){
- let value=document.getElementById("url").value;
- let out=document.getElementById("wResult");
- try{
- let u=new URL(value);
- if(!["http:","https:"].includes(u.protocol))throw Error();
- let safe=u.protocol==="https:";
- out.textContent=english?
- "HTTPS: "+(safe?"Enabled ✅":"Not enabled ⚠️")+
- " | Host: "+u.hostname+
- " | This is a basic check, not a security audit.":
- "HTTPS: "+(safe?"چالاکە ✅":"چالاک نییە ⚠️")+
- " | ناوی ماڵپەڕ: "+u.hostname+
- " | ئەمە پشکنینێکی سادەیە، نەک پشکنینی تەواوی ئاسایش.";
- }catch(e){
- out.textContent=english?"Enter a valid website URL.":"لینکێکی دروست بنووسە.";
- }
-}
-
-function go(id){
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-</script>
- <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyber Shield — Phishing Quiz</title>
-  <style>
-    :root {
-      --bg: #071015;
-      --card: #0e1c24;
-      --card-2: #132530;
-      --border: #1e3b4a;
-      --text: #eaf4f8;
-      --muted: #93b0be;
-      --accent: #38d388;
-      --accent-dark: #259e64;
-      --danger: #ff5c6c;
-      --warn: #f5b942;
-    }
-
-    * { box-sizing: border-box; }
-<div style="margin-top:16px;max-width:460px;margin-inline:auto;">
-  <input id="urlInput" type="text" placeholder="لینکێک بنووسە بۆ پشکنین..." style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #1e3b4a;background:#0d1b24;color:#eaf4f8;">
-  <small id="urlResult" style="display:block;margin-top:6px;color:#93b0be;"></small>
 </div>
+
 <script>
-  urlInput.oninput = () => {
-    const v = urlInput.value.trim();
-    urlResult.textContent = !v ? '' : v.startsWith('http://') ? 'گوماناوی: http:// پارێزراو نییە.' : !v.startsWith('https://') ? 'ناڕوون: بە https:// دەست پێ ناکات.' : (v.length > 75 || v.includes('@')) ? 'ئاگادار بە: زۆر درێژە یان @ ی تێدایە.' : 'باشە: https:// بەکاردێت.';
-    urlResult.style.color = !v ? '#93b0be' : v.startsWith('http://') ? '#ff5c6c' : v.startsWith('https://') && v.length <= 75 && !v.includes('@') ? '#38d388' : '#f5b942';
-  };
+
+const $=id=>document.getElementById(id);
+
+let lang='ku';
+
+const T={
+
+ku:{
+
+top:'سەرەوە ↑',
+
+welcome:'بەخێربێیت بۆ Cyber Shield',
+
+intro:'پلاتفۆرمێکی فێرکاری بۆ فێربوونی بنەماکانی ئەمنیەتی سایبەری، پاراستنی هەژمار و ناسینەوەی هەڕەشەکان.',
+
+navPassword:'وشەی نهێنی',
+
+navWebsite:'پشکنینی وێبسایت',
+
+navLink:'پشکنینی لینک',
+
+tools:'ئامرازەکانی پاراستن',
+
+basic:'پشکنینی بنەڕەتی و فێرکاری',
+
+passTitle:'🔐 پشکنینی وشەی نهێنی',
+
+passDesc:'وشەی نهێنیت لێرە بنووسە. لەسەر ئامێرەکەت هەڵدەسەنگێندرێت و نانێردرێت بۆ هیچ سێرڤەرێک.',
+
+check:'پشکنین',
+
+show:'پیشاندان',
+
+hide:'شاردنەوە',
+
+genTitle:'🎲 دروستکردنی وشەی نهێنی',
+
+genDesc:'درێژیی وشەی نهێنی دیاری بکە (٨ تا ٦٤ پیت).',
+
+generate:'دروستکردن',
+
+copy:'کۆپی',
+
+ipDesc:'IP ـی ئاشکرای تۆ و هەندێک زانیاریی گشتی پیشان دەدات. تەنها بە داواکاریی خۆت کار دەکات.',
+
+lookup:'پشکنینی IP',
+
+webTitle:'🛡️ پشکنینی بنەڕەتی وێبسایت',
+
+webDesc:'HTTPS و ناوی دۆمەین دەناسێتەوە؛ ئەمە security auditی تەواو نییە.',
+
+linkTitle:'🔎 پشکنینی نیشانەکانی لینکی گومانلێکراو',
+
+linkDesc:'لینکەکە بە شێوەی ناوخۆیی هەڵدەسەنگێنێت. ئەنجامەکە دڵنیایی بە سەلامەتی نادات.',
+
+analyze:'شیکردنەوە',
+
+linuxDesc:'فەرمانە سەرەتاییەکانی Linux بۆ فێربوون.',
+
+quizSub:'تاقیکردنەوەی هۆشیاری',
+
+next:'پرسیاری دواتر',
+
+restart:'دووبارە دەستپێکردنەوە',
+
+footer:'پڕۆژەی فێرکاری ئەمنیەتی سایبەری — تەنها بۆ بەکارهێنانی یاسایی و فێرکاری.',
+
+weak:'زۆر لاواز',
+
+medium:'مامناوەند',
+
+strong:'بەهێز',
+
+excellent:'زۆر بەهێز',
+
+enterPass:'تکایە وشەی نهێنی بنووسە.',
+
+lengthError:'درێژییەک لە ٨ تا ٦٤ هەڵبژێرە.',
+
+copied:'کۆپی کرا.',
+
+copyFail:'کۆپی نەکرا.',
+
+loading:'چاوەڕێ بکە...',
+
+ipFail:'نەتوانرا زانیاری IP وەربگیرێت.',
+
+validUrl:'لینکێکی دروستی HTTP یان HTTPS بنووسە.',
+
+https:'HTTPS چالاکە.',
+
+noHttps:'HTTPS بەکارناهێنرێت؛ ئەمە مەترسییەکی زیادەیە.',
+
+basicOnly:'ئەمە تەنها پشکنینێکی بنەڕەتییە، نەک پشتڕاستکردنەوەی سەلامەتی.',
+
+linkLow:'نیشانەی گومانلێکراوی زۆر نەدۆزرایەوە؛ بەڵام ئەمە سەلامەتی مسۆگەر ناکات.',
+
+linkWarn:'چەند نیشانەیەکی گومانلێکراو هەیە:',
+
+linkHigh:'نیشانەی مەترسیی بەرز دۆزرایەوە:',
+
+qOf:'پرسیار',
+
+score:'خاڵ',
+
+correct:'وەڵامی دروستە!',
+
+wrong:'وەڵامەکە دروست نییە.',
+
+done:'تاقیکردنەوە تەواو بوو. ئەنجام:',
+
+cmds:[
+
+['pwd','پیشاندانی شوێنی ئێستا'],
+
+['ls','پیشاندانی فایل و فولدەرەکان'],
+
+['mkdir folder','دروستکردنی فولدەر'],
+
+['touch file.txt','دروستکردنی فایل'],
+
+['cat file.txt','خوێندنەوەی فایل'],
+
+['mv old new','گواستنەوە یان گۆڕینی ناوی فایل'],
+
+['cp file copy','کۆپیکردنی فایل'],
+
+['clear','پاککردنەوەی تێرمیناڵ']
+
+]
+
+},
+
+en:{
+
+top:'Top ↑',
+
+welcome:'Welcome to Cyber Shield',
+
+intro:'An educational platform for cybersecurity basics, account protection, and recognizing common threats.',
+
+navPassword:'Password',
+
+navWebsite:'Website Check',
+
+navLink:'Link Check',
+
+tools:'Security Tools',
+
+basic:'Basic checks and learning',
+
+passTitle:'🔐 Password Strength Checker',
+
+passDesc:'Enter a password to evaluate it locally on your device. It is not sent to a server.',
+
+check:'Check',
+
+show:'Show',
+
+hide:'Hide',
+
+genTitle:'🎲 Password Generator',
+
+genDesc:'Choose a password length (8 to 64 characters).',
+
+generate:'Generate',
+
+copy:'Copy',
+
+ipDesc:'Displays your public IP and some general network information, only when requested.',
+
+lookup:'Look up IP',
+
+webTitle:'🛡️ Basic Website Check',
+
+webDesc:'Checks HTTPS and the hostname; this is not a complete security audit.',
+
+linkTitle:'🔎 Suspicious Link Indicators',
+
+linkDesc:'Evaluates the URL locally. The result cannot guarantee that a link is safe.',
+
+analyze:'Analyze',
+
+linuxDesc:'Essential Linux commands for beginners.',
+
+quizSub:'Awareness test',
+
+next:'Next question',
+
+restart:'Restart quiz',
+
+footer:'Cybersecurity learning project — for lawful and educational use only.',
+
+weak:'Very weak',
+
+medium:'Medium',
+
+strong:'Strong',
+
+excellent:'Very strong',
+
+enterPass:'Please enter a password.',
+
+lengthError:'Choose a length from 8 to 64.',
+
+copied:'Copied.',
+
+copyFail:'Copy failed.',
+
+loading:'Loading...',
+
+ipFail:'Could not retrieve IP information.',
+
+validUrl:'Enter a valid HTTP or HTTPS URL.',
+
+https:'HTTPS is enabled.',
+
+noHttps:'HTTPS is not used; this adds risk.',
+
+basicOnly:'This is a basic check, not a security verification.',
+
+linkLow:'No major suspicious indicators found, but safety is not guaranteed.',
+
+linkWarn:'Some suspicious indicators:',
+
+linkHigh:'High-risk indicators found:',
+
+qOf:'Question',
+
+score:'Score',
+
+correct:'Correct!',
+
+wrong:'That answer is not correct.',
+
+done:'Quiz complete. Your score:',
+
+cmds:[
+
+['pwd','Show current directory'],
+
+['ls','List files and folders'],
+
+['mkdir folder','Create a directory'],
+
+['touch file.txt','Create a file'],
+
+['cat file.txt','Read a file'],
+
+['mv old new','Move or rename a file'],
+
+['cp file copy','Copy a file'],
+
+['clear','Clear the terminal']
+
+]
+
+}
+
+};
+
+function tr(k){return T[lang][k]??k}
+
+function setLang(){
+
+document.documentElement.lang=lang==='ku'?'ckb':'en';
+
+document.documentElement.dir=lang==='ku'?'rtl':'ltr';
+
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+
+el.textContent=tr(el.dataset.i18n);
+
+});
+
+$('langBtn').textContent=lang==='ku'?'English':'کوردی';
+
+renderCommands();
+
+renderQuiz();
+
+}
+
+$('langBtn').onclick=()=>{
+
+lang=lang==='ku'?'en':'ku';
+
+setLang();
+
+};
+
+function renderCommands(){
+
+$('commands').innerHTML='';
+
+T[lang].cmds.forEach(([c,d])=>{
+
+let div=document.createElement('div');
+
+div.className='cmd';
+
+let code=document.createElement('code');
+
+code.textContent=c;
+
+let desc=document.createElement('span');
+
+desc.className='small';
+
+desc.textContent=d;
+
+div.append(code,desc);
+
+$('commands').append(div);
+
+});
+
+}
+
+$('checkPass').onclick=()=>{
+
+let p=$('passInput').value;
+
+if(!p){
+
+$('passResult').textContent=tr('enterPass');
+
+return;
+
+}
+
+let score=0;
+
+if(p.length>=8)score++;
+
+if(p.length>=14)score++;
+
+if(/[a-z]/.test(p)&&/[A-Z]/.test(p))score++;
+
+if(/\d/.test(p))score++;
+
+if(/[^A-Za-z0-9]/.test(p))score++;
+
+let labels=score<=1?tr('weak'):
+
+score<=3?tr('medium'):
+
+score===4?tr('strong'):tr('excellent');
+
+$('passResult').textContent=labels+' — '+score+'/5';
+
+$('passResult').className='result '+(score<=1?'bad':score<=3?'warn':'good');
+
+$('passMeter').style.width=(score/5*100)+'%';
+
+$('passMeter').style.background=score<=1?'var(--red)':score<=3?'var(--yellow)':'var(--green)';
+
+};
+
+$('togglePass').onclick=()=>{
+
+let p=$('passInput');
+
+p.type=p.type==='password'?'text':'password';
+
+$('togglePass').textContent=p.type==='password'?tr('show'):tr('hide');
+
+};
+
+$('numericPass').onclick=()=>{
+
+let a=new Uint32Array(12);
+
+crypto.getRandomValues(a);
+
+$('passInput').value=Array.from(a,x=>x%10).join('');
+
+$('checkPass').click();
+
+};
+
+$('toNumeric').onclick=()=>{
+
+let p=$('passInput');
+
+if(!p.value)return;
+
+const m={a:'4',e:'3',i:'1',l:'1',o:'0',s:'5',t:'7',b:'8',g:'9'};
+
+let converted=p.value.toLowerCase().replace(/[a-z]/g,c=>m[c]??'');
+
+p.value=converted.replace(/\D/g,'').slice(0,12)||converted;
+
+$('checkPass').click();
+
+};
+
+$('generate').onclick=()=>{
+
+let n=Number($('passLength').value);
+
+if(!Number.isInteger(n)||n<8||n>64){
+
+$('generated').textContent=tr('lengthError');
+
+return;
+
+}
+
+let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*()-_=+';
+
+let out='';
+
+let bytes=new Uint8Array(n);
+
+crypto.getRandomValues(bytes);
+
+for(let b of bytes)out+=chars[b%chars.length];
+
+$('generated').textContent=out;
+
+};
+
+$('copyPass').onclick=async()=>{
+
+let p=$('generated').textContent;
+
+if(!p)return;
+
+try{
+
+await navigator.clipboard.writeText(p);
+
+$('generated').textContent=p+' ✓';
+
+}catch{
+
+$('generated').textContent=tr('copyFail');
+
+}
+
+};
+
+$('lookupIP').onclick=async()=>{
+
+let o=$('ipResult');
+
+o.textContent=tr('loading');
+
+try{
+
+let r=await fetch('https://ipapi.co/json/');
+
+if(!r.ok)throw Error();
+
+let d=await r.json();
+
+o.textContent=`IP: ${d.ip||'—'} | City: ${d.city||'—'} | Country: ${d.country_name||'—'} | ISP: ${d.org||'—'}`;
+
+}catch{
+
+o.textContent=tr('ipFail');
+
+}
+
+};
+
+$('checkSite').onclick=()=>{
+
+let v=$('siteInput').value.trim();
+
+let o=$('siteResult');
+
+try{
+
+let u=new URL(v);
+
+if(!['http:','https:'].includes(u.protocol))throw Error();
+
+o.textContent=(u.protocol==='https:'?tr('https'):tr('noHttps'))+' Host: '+u.hostname+'. '+tr('basicOnly');
+
+o.className='result '+(u.protocol==='https:'?'good':'warn');
+
+}catch{
+
+o.textContent=tr('validUrl');
+
+o.className='result bad';
+
+}
+
+};
+
+$('checkLink').onclick=()=>{
+
+let raw=$('linkInput').value.trim();
+
+let o=$('linkResult');
+
+if(!raw){
+
+o.textContent=tr('validUrl');
+
+return;
+
+}
+
+let u;
+
+try{
+
+u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
+
+if(!['http:','https:'].includes(u.protocol))throw Error();
+
+}catch{
+
+o.textContent=tr('validUrl');
+
+o.className='result bad';
+
+return;
+
+}
+
+let flags=[];
+
+if(u.protocol!=='https:')flags.push('HTTP');
+
+if(u.username||u.password||raw.includes('@'))flags.push('@ credentials');
+
+if(raw.length>100)flags.push('Long URL');
+
+if(/^(\d{1,3}\.){3}\d{1,3}$/.test(u.hostname))flags.push('IP address as host');
+
+if(u.hostname.includes('xn--'))flags.push('Punycode domain');
+
+if(['.xyz','.top','.zip','.mov','.click','.work'].some(t=>u.hostname.endsWith(t))){
+
+flags.push('Unusual top-level domain');
+
+}
+
+if(['bit.ly','tinyurl.com','t.co','cutt.ly','rb.gy'].includes(u.hostname)){
+
+flags.push('URL shortener');
+
+}
+
+o.textContent=flags.length?
+
+(flags.length>=3?tr('linkHigh'):tr('linkWarn'))+' '+flags.join(', '):
+
+tr('linkLow');
+
+o.className='result '+(flags.length>=3?'bad':flags.length?'warn':'good');
+
+};
+
+const questions=[
+
+{
+
+q:'پەیامێک دەڵێت هەژمارەکەت دەسڕدرێتەوە و داوات لێدەکات لە لینکێکی نامۆ بچیتە ژوورەوە. چی دەکەیت؟',
+
+e:'A message threatens account deletion and asks you to sign in through an unfamiliar link. What should you do?',
+
+a:['لە ئەپی فەرمییەوە دڵنیایی بکەمەوە','بە خێرایی کلیک لە لینکەکە بکەم','وشەی نهێنیم بنێرم'],
+
+b:0,
+
+x:'لە ئەپی فەرمی یان ماڵپەڕی دروستەوە بپشکنە؛ لە لینکە گومانلێکراوەکان دووربکەوە.'
+
+},
+
+{
+
+q:'کەسێک کۆدی OTPت لێدەخوازێت. چی دەکەیت؟',
+
+e:'Someone asks you for your OTP code. What do you do?',
+
+a:['کۆدەکەی بۆ دەنێرم','کۆدەکە نهێنی دەپارێزم و نایدەم','لە تۆڕە کۆمەڵایەتییەکان بڵاوی دەکەمەوە'],
+
+b:1,
+
+x:'کۆدی OTP و 2FA هەرگیز بە کەس مەدە.'
+
+},
+
+{
+
+q:'فایلێک ناوی invoice.pdf.exeیە. نیشانەی مەترسی چییە؟',
+
+e:'A file is named invoice.pdf.exe. What is the warning sign?',
+
+a:['پاشگری کۆتایی .exe ـە','ناوی invoiceی هەیە','هیچ مەترسییەکی نییە'],
+
+b:0,
+
+x:'پاشگری کۆتایی .exe فایلێکی جێبەجێکراوە، نەک PDF.'
+
+},
+
+{
+
+q:'ئایا بوونی HTTPS بە تەنها واتای ئەوەیە وێبسایتەکە سەلامەتە؟',
+
+e:'Does HTTPS alone mean a website is safe?',
+
+a:['بەڵێ، هەمیشە','نەخێر، HTTPS تەنها پەیوەندی دەپارێزێت','تەنها لە مۆبایلدا'],
+
+b:1,
+
+x:'HTTPS پەیوەندییەکە encrypt دەکات، بەڵام سەلامەتی ناوەڕۆک مسۆگەر ناکات.'
+
+},
+
+{
+
+q:'باشترین ڕێگا بۆ چوونە ژوورەوەی بانک چییە؟',
+
+e:'What is the safest way to access your bank?',
+
+a:['کلیک لە لینکی نامەی ناناسراو','چوونە ماڵپەڕ/ئەپە فەرمییەکە بە خۆم','دانانی زانیاری لە پەڕەی pop-up'],
+
+b:1,
+
+x:'ناونیشانی فەرمی بە خۆت بنووسە یان ئەپی فەرمی بەکاربهێنە.'
+
+}
+
+];
+
+let qi=0,qs=0,qa=false;
+
+function renderQuiz(){
+
+let q=questions[qi];
+
+$('qCounter').textContent=`${tr('qOf')} ${qi+1} / ${questions.length}`;
+
+$('qScore').textContent=`${tr('score')}: ${qs}`;
+
+$('qMeter').style.width=(qi/questions.length*100)+'%';
+
+$('qScenario').textContent=lang==='ku'?'نموونەی دۆخ':'Scenario';
+
+$('qQuestion').textContent=lang==='ku'?q.q:q.e;
+
+$('qOptions').innerHTML='';
+
+q.a.forEach((v,i)=>{
+
+let b=document.createElement('button');
+
+b.className='quiz-option';
+
+b.textContent=v;
+
+b.onclick=()=>answer(i);
+
+$('qOptions').append(b);
+
+});
+
+$('qFeedback').textContent='';
+
+$('qNext').disabled=true;
+
+$('qNext').textContent=qi===questions.length-1?
+
+(lang==='ku'?'بینینی ئەنجام':'See results'):tr('next');
+
+qa=false;
+
+}
+
+function answer(i){
+
+if(qa)return;
+
+qa=true;
+
+let q=questions[qi];
+
+if(i===q.b)qs++;
+
+[...$('qOptions').children].forEach((b,j)=>{
+
+b.disabled=true;
+
+if(j===q.b)b.classList.add('correct');
+
+if(j===i&&i!==q.b)b.classList.add('wrong');
+
+});
+
+$('qScore').textContent=`${tr('score')}: ${qs}`;
+
+$('qFeedback').textContent=(i===q.b?tr('correct'):tr('wrong'))+' '+q.x;
+
+$('qNext').disabled=false;
+
+}
+
+$('qNext').onclick=()=>{
+
+if(!qa)return;
+
+if(qi<questions.length-1){
+
+qi++;
+
+renderQuiz();
+
+}else{
+
+$('qQuestion').textContent=tr('done')+' '+qs+' / '+questions.length;
+
+$('qScenario').textContent='';
+
+$('qOptions').innerHTML='';
+
+$('qFeedback').textContent='';
+
+$('qNext').disabled=true;
+
+$('qMeter').style.width='100%';
+
+}
+
+};
+
+$('qRestart').onclick=()=>{
+
+qi=0;
+
+qs=0;
+
+renderQuiz();
+
+};
+
+setLang();
+
+renderQuiz();
+
 </script>
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #0f2430 0%, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px 16px 48px;
-    }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+</body>
 
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
+</html>
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      color: var(--accent);
-      letter-spacing: 0.5px;
-    }
 
-    .brand p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .lang-btn {
-      background: var(--accent);
-      color: #06131a;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .lang-btn:hover {
-      background: var(--accent-dark);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-    }
-
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-
-    .progress-wrap {
-      height: 8px;
-      background: var(--card-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    .scenario-box {
-      background: var(--card-2);
-      border-inline-start: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .scenario-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .scenario-text {
-      margin: 0;
-      line-height: 1.65;
-      white-space: pre-line;
-      font-size: 0.98rem;
-    }
-
-    .question-title {
-      font-size: 1.12rem;
-      margin: 0 0 14px;
-      line-height: 1.5;
-    }
-
-    .options {
-      display: grid;
-      gap: 10px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: start;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: #17303e;
-    }
-
-    .option-btn.correct {
-      border-color: var(--accent);
-      background: rgba(56, 211, 136, 0.16);
-    }
-
-    .option-btn.wrong {
-      border-color: var(--danger);
-      background: rgba(255, 92, 108, 0.16);
-    }
-
-    .feedback {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      line-height: 1.6;
-      display: none;
-    }
-
-    .feedback.show { display: block; }
-    .feedback.good { border-color: var(--accent); }
-    .feedback.bad { border-color: var(--danger); }
-
-    .actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .primary-btn {
-      background: var(--accent);
-      color: #06131a;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 20px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .primary-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .result-score {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 8px 0;
-    }
-
-    .hidden { display: none; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="top-bar">
-      <div class="brand">
-        <h1>CYBER SHIELD</h1>
-        <p id="subtitle">تاقیکردنەوەی هۆشیاری دژی فیشینگ (Phishing Quiz)</p>
-      </div>
-      <button class="lang-btn" id="langBtn" type="button">English / کوردی</button>
-    </div>
-
-    <div class="card" id="quizCard">
-      <div class="meta">
-        <span id="qCounter">پرسیار 1 لە 5</span>
-        <span id="scoreLabel">خاڵ: 0</span>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
-
-      <div class="scenario-box">
-        <div class="scenario-label" id="scenarioLabel">نموونەی پەیام / لینک</div>
-        <p class="scenario-text" id="scenarioText"></p>
-      </div>
-
-      <h2 class="question-title" id="questionText"></h2>
-      <div class="options" id="optionsBox"></div>
-
-      <div class="feedback" id="feedbackBox"></div>
-
-      <div class="actions">
-        <button class="primary-btn" id="nextBtn" type="button" disabled>پرسیاری دواتر</button>
-      </div>
-    </div>
-
-    <div class="card hidden" id="resultCard">
-      <h2 id="resultTitle">ئەنجامی تاقیکردنەوە</h2>
-      <div class="result-score" id="finalScore"></div>
-      <p id="resultMsg"></p>
-      <div class="actions">
-        <button class="primary-btn" id="restartBtn" type="button">دووبارە کردنەوە</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const quizData = [
-      {
-        scenario: {
-          ckb: "نێرەر: security@faceb00k-support.com\nنامە: هەژمارەکەت لە ماوەی ٢٤ کاتژمێردا دەسڕدرێتەوە. لێرە پشتڕاستی بکەوە: http://faceb00k-verify-login.xyz",
-          en: "From: security@faceb00k-support.com\nMessage: Your account will be deleted in 24 hours. Verify here: http://faceb00k-verify-login.xyz"
-        },
-        q: {
-          ckb: "ئەم پەیامە چ جۆرێکە؟",
-          en: "What kind of message is this?"
-        },
-        options: {
-          ckb: ["فیشینگ (هەوڵی دزینی هەژمار)", "ئاگاداری فەرمی و سەلامەت", "نوێکردنەوەی ئاسایی سیستەم"],
-          en: ["Phishing (credential theft attempt)", "Official and safe notice", "Routine system update"]
-        },
-        answer: 0,
-        explain: {
-          ckb: "دۆمەینی ساختە (faceb00k-support.com / .xyz)، بەکارهێنانی HTTP و دروستکردنی ترسی کاتی هەموویان نیشانەی فیشینگن.",
-          en: "Lookalike domains, plain HTTP, and urgency pressure are classic phishing indicators."
-        }
-      },
-      {
-        scenario: {
-          ckb: "نێرەر: noreply@github.com\nنامە: کۆدی چوونەژوورەوەی دوو قۆناغی (2FA) داواکراوە. ئەگەر تۆ نیت، پێویست ناکات کلیک لە هیچ لینکێک بکەیت؛ تەنها وشەی نهێنیت بگۆڕە لە ناو ئەپەکەدا.",
-          en: "From: noreply@github.com\nMessage: A 2FA login code was requested. If this wasn't you, don't click any links; change your password inside the app."
-        },
-        q: {
-          ckb: "باشترین هەڵسوکەوت چییە؟",
-          en: "What is the best response?"
-        },
-        options: {
-          ckb: ["لە ناو خودی ئەپ یان وێبسایتی فەرمی وشەی نهێنی بگۆڕم", "لە ڕێگەی لینکێکی نێو SMSەوە بچمە ژوورەوە", "کۆدی 2FA بۆ کەسێک بنێرم کە داوای بکات"],
-          en: ["Change the password inside the official app/site", "Sign in through a link sent by SMS", "Share the 2FA code if someone asks"]
-        },
-        answer: 0,
-        explain: {
-          ckb: "هەمیشە هەنگاوە ئەمنییەکان لە ناو سەرچاوەی فەرمیی خۆتدا ئەنجام بدە و کۆدی 2FA بە کەس مەدە.",
-          en: "Always take security actions inside the official app and never share 2FA codes."
-        }
-      },
-      {
-        scenario: {
-          ckb: "فایلی هاوپێچ: Invoice_2026_Urgent.pdf.exe\nنامە: فایلی هاوپێچ بکەرەوە بۆ بینینی بڕی پارەی وەرگیراو.",
-          en: "Attachment: Invoice_2026_Urgent.pdf.exe\nMessage: Open the attachment to view your payment receipt."
-        },
-        q: {
-          ckb: "مەترسی ئەم فایلە لە کوێدایە؟",
-          en: "Where is the risk in this file?"
-        },
-        options: {
-          ckb: ["پاشگری کۆتایی .exeە واتە بەرنامەی جێبەجێکراوە نەک PDF", "ناوی فایلەکە ساڵی ٢٠٢٦ی تێدایە", "هیچ مەترسییەکی نییە"],
-          en: ["The final extension is .exe (executable), not PDF", "The filename contains 2026", "It has no risk"]
-        },
-        answer: 0,
-        explain: {
-          ckb: "هاککەرەکان ناوی فایل بە شێوەیەک دەنووسن کە لە PDF بچێت، بەڵام پاشگری کۆتایی (.exe) بەرنامەی زیانبەخش دەکاتەوە.",
-          en: "Attackers disguise executables with double extensions so the final .exe triggers malware."
-        }
-      },
-      {
-        scenario: {
-          ckb: "لینک: https://accounts.google.com/signin\nپەیوەندی: لە پەڕەی سەرەکیی گووگڵەوە کراوەتەوە و بڕوانامەی SSLی چالاکە.",
-          en: "URL: https://accounts.google.com/signin\nContext: Opened from Google's main page with a valid SSL certificate."
-        },
-        q: {
-          ckb: "چۆن دڵنیا دەبیتەوە لە دۆمەین؟",
-          en: "How do you verify the domain?"
-        },
-        options: {
-          ckb: ["سەیری دۆمەینی سەرەکی دەکەم پێش یەکەم /", "تەنها پشت بە لۆگۆی ناو پەڕەکە دەبەستم", "لە کۆمێنتەکان دەپرسم"],
-          en: ["Check the root domain right before the first /", "Rely only on the logo inside the page", "Ask in comments"]
-        },
-        answer: 0,
-        explain: {
-          ckb: "لۆگۆ و دیزاین بە ئاسانی کۆپی دەکرێن، بەڵام دۆمەینی ڕاستەقینە پێش یەکەم `/` دیاری دەکرێت.",
-          en: "Logos and layouts are easy to clone; the real domain sits right before the first /."
-        }
-      },
-      {
-        scenario: {
-          ckb: "پەیوەندی تەلەفۆنی: کەسێک خۆی بە کارمەندی بانکی دەناسێنێت و دەڵێت بۆ ڕاگرتنی هاک، ژمارەی پشتی کارتی بانکیت (CVV) بڵێ.",
-          en: "Phone call: Someone claims to be bank support and asks for your card's CVV to stop a hack."
-        },
-        q: {
-          ckb: "وەڵامی دروست چییە؟",
-          en: "What is the right response?"
-        },
-        options: {
-          ckb: ["پەیوەندییەکە دادەخەم و خۆم لە ژمارەی فەرمی بانک دەدەمەوە", "تەنها CVV دەدەم بێ PIN", "کۆدی OTPی مۆبایلەکەم دەخوێنمەوە"],
-          en: ["Hang up and call the bank's official number", "Give only the CVV without the PIN", "Read out my SMS OTP"]
-        },
-        answer: 0,
-        explain: {
-          ckb: "هیچ بانکێکی ڕاستەقینە داوای CVV یان کۆدی OTP ناکات بۆ ڕاگرتنی کێشەی ئەمنی.",
-          en: "Legitimate banks do not ask for CVV or OTP codes to resolve security issues."
-        }
-      }
-    ];
-
-    const i18n = {
-      ckb: {
-        dir: "rtl",
-        lang: "ckb",
-        toggle: "English / کوردی",
-        subtitle: "تاقیکردنەوەی هۆشیاری دژی فیشینگ (Phishing Quiz)",
-        qOf: (i, n) => `پرسیار ${i + 1} لە ${n}`,
-        score: (s) => `خاڵ: ${s}`,
-        scenarioLabel: "نموونەی پەیام / لینک",
-        next: "پرسیاری دواتر",
-        finish: "بینینی ئەنجام",
-        resultTitle: "ئەنجامی تاقیکردنەوە",
-        restart: "دووبارە کردنەوە",
-        good: "بەردەوام بە! هەستیارییەکی باش دژی فیشینگت هەیە.",
-        mid: "باشە، بەڵام پێداچوونەوە بە وردەکاریی لینک و پاشگرەکان بکە.",
-        low: "پێویستە زیاتر ڕاهێنان لەسەر ناسینەوەی لینک و نامەی ساختە بکەیت."
-      },
-      en: {
-        dir: "ltr",
-        lang: "en",
-        toggle: "کوردی / English",
-        subtitle: "Phishing Awareness Quiz",
-        qOf: (i, n) => `Question ${i + 1} of ${n}`,
-        score: (s) => `Score: ${s}`,
-        scenarioLabel: "Message / Link Sample",
-        next: "Next Question",
-        finish: "See Results",
-        resultTitle: "Quiz Results",
-        restart: "Try Again",
-        good: "Great job! You spot phishing cues reliably.",
-        mid: "Good start—review domains and file extensions carefully.",
-        low: "Worth practicing more on spoofed links and urgent lures."
-      }
-    };
-
-    let lang = "ckb";
-    let index = 0;
-    let score = 0;
-    let answered = false;
-
-    const els = {
-      subtitle: document.getElementById("subtitle"),
-      langBtn: document.getElementById("langBtn"),
-      qCounter: document.getElementById("qCounter"),
-      scoreLabel: document.getElementById("scoreLabel"),
-      progressBar: document.getElementById("progressBar"),
-      scenarioLabel: document.getElementById("scenarioLabel"),
-      scenarioText: document.getElementById("scenarioText"),
-      questionText: document.getElementById("questionText"),
-      optionsBox: document.getElementById("optionsBox"),
-      feedbackBox: document.getElementById("feedbackBox"),
-      nextBtn: document.getElementById("nextBtn"),
-      quizCard: document.getElementById("quizCard"),
-      resultCard: document.getElementById("resultCard"),
-      resultTitle: document.getElementById("resultTitle"),
-      finalScore: document.getElementById("finalScore"),
-      resultMsg: document.getElementById("resultMsg"),
-      restartBtn: document.getElementById("restartBtn")
-    };
-
-    function applyLang() {
-      const t = i18n[lang];
-      document.documentElement.lang = t.lang;
-      document.documentElement.dir = t.dir;
-      els.langBtn.textContent = t.toggle;
-      els.subtitle.textContent = t.subtitle;
-      els.scenarioLabel.textContent = t.scenarioLabel;
-      els.resultTitle.textContent = t.resultTitle;
-      els.restartBtn.textContent = t.restart;
-      els.nextBtn.textContent = index === quizData.length - 1 ? t.finish : t.next;
-
-      if (!els.resultCard.classList.contains("hidden")) {
-        renderResult();
-      } else {
-        renderQuestion(true);
-      }
-    }
-
-    function renderQuestion(keepFeedback = false) {
-      const t = i18n[lang];
-      const item = quizData[index];
-
-      els.qCounter.textContent = t.qOf(index, quizData.length);
-      els.scoreLabel.textContent = t.score(score);
-      els.progressBar.style.width = `${(index / quizData.length) * 100}%`;
-      els.scenarioText.textContent = item.scenario[lang];
-      els.questionText.textContent = item.q[lang];
-      els.nextBtn.textContent = index === quizData.length - 1 ? t.finish : t.next;
-
-      els.optionsBox.innerHTML = "";
-      item.options[lang].forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = opt;
-        btn.addEventListener("click", () => selectOption(i));
-        els.optionsBox.appendChild(btn);
-      });
-
-      if (!keepFeedback) {
-        answered = false;
-        els.nextBtn.disabled = true;
-        els.feedbackBox.className = "feedback";
-        els.feedbackBox.textContent = "";
-      } else if (answered) {
-        const buttons = [...els.optionsBox.querySelectorAll(".option-btn")];
-        buttons.forEach((b, i) => {
-          b.disabled = true;
-          if (i === item.answer) b.classList.add("correct");
-        });
-        els.feedbackBox.textContent = item.explain[lang];
-      }
-    }
-
-    function selectOption(choice) {
-      if (answered) return;
-      answered = true;
-
-      const item = quizData[index];
-      const buttons = [...els.optionsBox.querySelectorAll(".option-btn")];
-      buttons.forEach((b, i) => {
-        b.disabled = true;
-        if (i === item.answer) b.classList.add("correct");
-        if (i === choice && i !== item.answer) b.classList.add("wrong");
-      });
-
-      const isCorrect = choice === item.answer;
-      if (isCorrect) score++;
-
-      els.scoreLabel.textContent = i18n[lang].score(score);
-      els.feedbackBox.className = `feedback show ${isCorrect ? "good" : "bad"}`;
-      els.feedbackBox.textContent = item.explain[lang];
-      els.nextBtn.disabled = false;
-    }
-
-    function renderResult() {
-      const t = i18n[lang];
-      els.quizCard.classList.add("hidden");
-      els.resultCard.classList.remove("hidden");
-      els.finalScore.textContent = `${score} / ${quizData.length}`;
-      const ratio = score / quizData.length;
-      els.resultMsg.textContent = ratio >= 0.8 ? t.good : ratio >= 0.5 ? t.mid : t.low;
-    }
-
-    els.langBtn.addEventListener("click", () => {
-      lang = lang === "ckb" ? "en" : "ckb";
-      applyLang();
-    });
-
-    els.nextBtn.addEventListener("click", () => {
-      if (index < quizData.length - 1) {
-        index++;
-        renderQuestion(false);
-      } else {
-        els.progressBar.style.width = "100%";
-        renderResult();
-      }
-    });
-
-    els.restartBtn.addEventListener("click", () => {
-      index = 0;
-      score = 0;
-      answered = false;
-      els.resultCard.classList.add("hidden");
-      els.quizCard.classList.remove("hidden");
-      renderQuestion(false);
-    });
-
-    applyLang();
-  </script> 
-<script>
-  const uIn = document.getElementById('urlInput');
-  const uOut = document.getElementById('urlResult');
-  const isIp = s => /^(\d{1,3}\.){3}\d{1,3}$/.test(s) || s.includes(':');
-  uIn?.addEventListener('input', () => {
-    const raw = uIn.value.trim();
-    if (!raw) { uOut.textContent = ''; return; }
-    let host = '';
-    try { host = new URL(raw.includes('://') ? raw : 'https://' + raw).hostname; } catch {}
-    if (raw.startsWith('http://')) {
-      uOut.textContent = 'گوماناوی: http:// پارێزراو نییە.';
-      uOut.style.color = '#ff5c6c';
-    } else if (isIp(host)) {
-      uOut.textContent = 'ئاگادار بە: لینکەکە IP بەکاردەهێنێت نەک ناوی دۆمەین.';
-      uOut.style.color = '#f5b942';
-    } else if (raw.includes('@') || raw.length > 75) {
-      uOut.textContent = 'گوماناوی: @ یان درێژیی زیادەی تێدایە.';
-      uOut.style.color = '#ff5c6c';
-    } else {
-      uOut.textContent = 'باشە: دۆمەینی ئاسایی و سەرەتای گونجاو.';
-      uOut.style.color = '#38d388';
-    }
-  });
-</script>
- <script>
-(() => {
-  const input = document.getElementById('urlInput');
-  const out = document.getElementById('urlResult');
-  const bar = document.getElementById('urlRiskBar');
-  const flagsBox = document.getElementById('urlFlags');
-  if (!input || !out) return;
-
-  const brands = [
-    'google','facebook','instagram','tiktok','telegram','whatsapp','apple','microsoft','paypal','binance',
-    'fastpay','zaincash','asiapay','asiacell','korek','zain','fib','firstiraqibank','qicard','nasswallet',
-    'tbi','cbi','gov','edu','icloud','snapchat','discord','twitter','x'
-  ];
-  const badTlds = ['.tk','.ml','.ga','.cf','.gq','.zip','.mov','.top','.xyz'];
-  const shorteners = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','is.gd','rb.gy','cutt.ly'];
-  const norm = s => s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t');
-
-  input.addEventListener('input', () => {
-    const raw = input.value.trim();
-    if (flagsBox) flagsBox.innerHTML = '';
-    if (!raw) { out.textContent = ''; if (bar) bar.style.width = '0%'; return; }
-
-    let score = 0, flags = [], u = null;
-    try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); } catch {}
-
-    if (!/^https:\/\//i.test(raw)) { score += 30; flags.push('بێ HTTPS'); }
-    if (raw.includes('@')) { score += 30; flags.push('هەبوونی @'); }
-    if (raw.length > 75) { score += 15; flags.push('درێژیی زیادە'); }
-
-    if (u) {
-      const host = u.hostname.toLowerCase();
-      if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(':')) { score += 35; flags.push('IP'); }
-      if (host.includes('xn--')) { score += 35; flags.push('Punycode'); }
-      if (badTlds.some(t => host.endsWith(t))) { score += 25; flags.push('TLD گوماناوی'); }
-      if (shorteners.includes(host)) { score += 20; flags.push('کورتکراوە'); }
-
-      const core = norm(host.replace(/[^a-z0-9]/g,''));
-      const fakeBrand = brands.find(b => core.includes(b) && !host.endsWith(b+'.com') && !host.endsWith(b+'.iq') && !host.endsWith('.'+b+'.gov.iq') && !host.endsWith('.'+b+'.edu.iq'));
-      if (fakeBrand) { score += 35; flags.push('لاسایی ' + fakeBrand); }
-    } else {
-      score += 40; flags.push('لینکی ناڕێک');
-    }
-
-    score = Math.min(100, score);
-    if (bar) {
-      bar.style.width = score + '%';
-      bar.style.background = score >= 60 ? '#ff5c6c' : score >= 25 ? '#f5b942' : '#38d388';
-    }
-    out.style.color = score >= 60 ? '#ff5c6c' : score >= 25 ? '#f5b942' : '#38d388';
-    out.textContent = (score >= 60 ? 'مەترسی بەرز' : score >= 25 ? 'مامناوەند' : 'ئاستی نزم') + ` (${score}/100)`;
-
-    if (flagsBox) {
-      flags.forEach(f => {
-        const s = document.createElement('span');
-        s.textContent = f;
-        s.style.cssText = 'font-size:12px;padding:3px 8px;border-radius:999px;background:#0d1b24;border:1px solid #1e3b4a;color:#eaf4f8;';
-        flagsBox.appendChild(s);
-      });
-    }
-  });
-})();
-</script>
- <script>
-(() => {
-  const heading = [...document.querySelectorAll('h1,h2,h3,h4,div,p')].find(el => el.textContent.includes('پشکنینی بنەڕەتی وێبسایت'));
-  const card = heading?.closest('section,article,div') || document.body;
-  const input = card.querySelector('input');
-  const btn = [...card.querySelectorAll('button')].find(b => b.textContent.includes('پشکنین'));
-  if (!input || !btn) return;
-
-  let out = card.querySelector('#csDeepResult');
-  if (!out) {
-    out = document.createElement('div');
-    out.id = 'csDeepResult';
-    out.style.cssText = 'margin-top:10px;font-size:13px;line-height:1.6;text-align:right;';
-    btn.insertAdjacentElement('afterend', out);
-  }
-
-  const brands = ['fastpay','zaincash','asiacell','asiapay','korek','fib','qicard','nasswallet','tbi','cbi','google','facebook','instagram','tiktok','telegram','whatsapp','apple','microsoft'];
-  const badTlds = ['.tk','.ml','.ga','.cf','.gq','.zip','.mov','.top','.xyz'];
-  const norm = s => s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t');
-
-  const freshBtn = btn.cloneNode(true);
-  btn.replaceWith(freshBtn);
-
-  freshBtn.addEventListener('click', () => {
-    const raw = input.value.trim();
-    if (!raw) { out.textContent = 'لینکێک یان دۆمەینێک بنووسە.'; out.style.color = '#93b0be'; return; }
-
-    let score = 0, reasons = [], host = '';
-    const hasHttps = /^https:\/\//i.test(raw);
-    if (!hasHttps) { score += 25; reasons.push('بێ HTTPS'); }
-    if (raw.includes('@')) { score += 30; reasons.push('هەبوونی @'); }
-    if (raw.startsWith('?') || raw.startsWith('#')) { score += 35; reasons.push('تەنها پارەمیتەرە (دۆمەین نییە)'); }
-
-    try {
-      const u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
-      host = u.hostname.toLowerCase();
-    } catch {
-      score += 35; reasons.push('لینکی ناڕێک');
-    }
-
-    if (host) {
-      const isIp = /^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(':');
-      if (isIp) { score += 40; reasons.push('بەکارهێنانی IP'); }
-      if (host.includes('xn--')) { score += 35; reasons.push('Punycode'); }
-      if (badTlds.some(t => host.endsWith(t))) { score += 25; reasons.push('TLD گوماناوی'); }
-
-      const core = norm(host.replace(/[^a-z0-9]/g,''));
-      const fake = brands.find(b =>
-        core.includes(b) &&
-        !host.endsWith(b + '.com') &&
-        !host.endsWith(b + '.iq') &&
-        !host.endsWith('.' + b + '.gov.iq') &&
-        !host.endsWith('.' + b + '.edu.iq')
-      );
-      if (fake) { score += 40; reasons.push('لاسایی ' + fake); }
-    }
-
-    score = Math.min(100, score);
-    const level = score >= 60 ? 'مەترسی بەرز' : score >= 25 ? 'مامناوەند' : 'ئاستی نزم';
-    out.style.color = score >= 60 ? '#ff5c6c' : score >= 25 ? '#f5b942' : '#38d388';
-    out.textContent = `${level} (${score}/100) | دۆمەین: ${host || 'نادیار'}` + (reasons.length ? ` | نیشانەکان: ${reasons.join('، ')}` : ' | نیشانەی مەترسی دیاری نەکرا');
-  });
-})();
-</script>
